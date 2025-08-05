@@ -2,11 +2,12 @@ import React, { useContext, useEffect, useState } from 'react';
 import Navbar from '../components/Navbar';
 import { Context } from '../context/Context';
 import '../App.css';
+import { Link, useNavigate } from 'react-router-dom';
 
 const Home = () => {
   const { allPosts,getAllPosts } = useContext(Context);
   const [expandedPosts, setExpandedPosts] = useState({});
-  console.log(allPosts)
+  const navigate = useNavigate()
 
   const toggleExpand = (postId) => {
     setExpandedPosts((prev) => ({
@@ -36,7 +37,7 @@ const Home = () => {
         <h2 className="text-2xl font-semibold mb-6 text-gray-700">📢 What's new ???</h2>
 
         {allPosts?.length > 0 ? (
-          <div className="grid sm:grid-cols-2 gap-6">
+          <div className="grid sm:grid-cols-2 gap-6" >
             {allPosts.map((post) => {
               const isExpanded = expandedPosts[post._id];
               const content = isExpanded
@@ -47,6 +48,7 @@ const Home = () => {
 
               return (
                 <div
+                onClick={()=>navigate(`/post/${post._id}`)}
                   key={post._id}
                   className="bg-white rounded-xl shadow-md p-5 hover:shadow-lg transition duration-200"
                 >
@@ -63,7 +65,7 @@ const Home = () => {
                   )}
 
                   <div className="text-xs text-gray-500 mt-2">
-                    By: <span className="font-medium">{post.author?.fullName || 'Unknown'}</span>
+                    By: <span className="font-medium">{post.author?.fullName|| 'Unknown'}</span>
                   </div>
                 </div>
               );

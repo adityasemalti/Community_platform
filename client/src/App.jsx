@@ -6,6 +6,7 @@ import Home from './pages/Home'
 import Register from './pages/Register'
 import Navbar from './components/Navbar'
 import ProfilePage from './pages/ProfilePage'
+import PostDetails from './pages/PostDetails'
 const App = () => {
   return (
    <>
@@ -15,6 +16,7 @@ const App = () => {
     <Route path='/login' element={<Login/>}/>
     <Route path='/register' element={<Register/>}/>
     <Route path='/profile' element={<ProfilePage/>}/>
+    <Route path='/post/:id' element={<PostDetails/>}/>
     
    </Routes>
    

@@ -127,7 +127,7 @@ export const ContextProvider = ({ children }) => {
         setAllPosts(data.posts);
       }
     } catch (error) {
-      toast.error("Failed to fetch all posts");
+      console.log(error)
     }
   };
 
@@ -141,7 +141,7 @@ export const ContextProvider = ({ children }) => {
         setMyPosts(data.myPosts);
       }
     } catch (error) {
-      toast.error("Failed to fetch your posts");
+      console.log(error)
     }
   };
 

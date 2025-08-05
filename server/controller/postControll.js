@@ -29,7 +29,7 @@ export const getAllPosts = async (req, res) => {
 
     const posts = await Post.find().sort({createdAt:-1})
       .sort({ createdAt: -1 })
-      .populate("author", "name bio");
+      .populate("author", "fullName bio");
 
     res.status(200).json({success:true,posts});
   } catch (err) {
@@ -46,5 +46,25 @@ export const getMyPosts = async (req, res) => {
     res.status(200).json({success:true,myPosts});
   } catch (err) {
     res.status(500).json({success:false, msg: "Server error", error: err.message });
+  }
+};
+
+
+// ✅ GET post by ID
+// GET /api/post/:id
+export const getPostById = async (req, res) => {
+  try {
+    const post = await Post.findById(req.params.id).populate('author', 'fullName bio');
+    if (!post) return res.status(404).json({ success: false, msg: "Post not found" });
+
+    // Get other posts by same author (excluding current post)
+    const morePosts = await Post.find({
+      author: post.author._id,
+      _id: { $ne: post._id },
+    }).sort({ createdAt: -1 });
+
+    res.status(200).json({ success: true, post, morePosts });
+  } catch (err) {
+    res.status(500).json({ success: false, msg: "Server error", error: err.message });
   }
 };
